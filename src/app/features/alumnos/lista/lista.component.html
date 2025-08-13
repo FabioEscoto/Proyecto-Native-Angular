@@ -1,0 +1,17 @@
+<ActionBar title="Lista de Alumnos" class="action-bar" />
+<StackLayout>
+  <Label text="Listado de alumnos" class="h2" />
+  <ListView [items]="alumnos" class="list-group">
+    <ng-template let-alumno="item">
+      <StackLayout class="list-group-item">
+        <Label [text]="'Nombre: ' + alumno.nombre"></Label>
+        <Label [text]="'Edad: ' + alumno.edad"></Label>
+        <Button
+  text="Ver detalle"
+  [nsRouterLink]="['/alumnos/detalle', alumno.id]"
+></Button>
+
+      </StackLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>

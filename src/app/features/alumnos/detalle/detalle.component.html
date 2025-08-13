@@ -1,0 +1,5 @@
+<ActionBar title="Detalle del Alumno" class="action-bar" />
+<StackLayout *ngIf="alumno">
+  <Label [text]="'Nombre: ' + alumno.nombre"></Label>
+  <Label [text]="'Edad: ' + alumno.edad"></Label>
+</StackLayout>

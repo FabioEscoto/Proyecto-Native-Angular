@@ -1,30 +1,24 @@
-import { NgModule } from '@angular/core'
-import { Routes } from '@angular/router'
-import { NativeScriptRouterModule } from '@nativescript/angular'
+import { NgModule } from '@angular/core';
+import { NativeScriptRouterModule } from '@nativescript/angular';
+import { Routes } from '@angular/router';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/home', pathMatch: 'full' },
   {
-    path: 'home',
-    loadChildren: () => import('~/app/home/home.module').then((m) => m.HomeModule),
+    path: '',
+    redirectTo: '/alumnos/lista',
+    pathMatch: 'full',
   },
   {
-    path: 'browse',
-    loadChildren: () => import('~/app/browse/browse.module').then((m) => m.BrowseModule),
+    path: 'alumnos/lista',
+    loadChildren: () =>
+      import('./features/alumnos/lista/lista.module').then((m) => m.ListaModule),
   },
   {
-    path: 'search',
-    loadChildren: () => import('~/app/search/search.module').then((m) => m.SearchModule),
+    path: 'alumnos/detalle',
+    loadChildren: () =>
+      import('./features/alumnos/detalle/detalle.module').then((m) => m.DetalleModule),
   },
-  {
-    path: 'featured',
-    loadChildren: () => import('~/app/featured/featured.module').then((m) => m.FeaturedModule),
-  },
-  {
-    path: 'settings',
-    loadChildren: () => import('~/app/settings/settings.module').then((m) => m.SettingsModule),
-  },
-]
+];
 
 @NgModule({
   imports: [NativeScriptRouterModule.forRoot(routes)],
