@@ -1,0 +1,17 @@
+<ActionBar title="Búsqueda"></ActionBar>
+
+<StackLayout>
+  <!-- Campo de búsqueda con two-way binding -->
+  <TextField [(ngModel)]="terminoBusqueda" hint="Buscar producto..." (textChange)="filtrarResultados()"></TextField>
+
+  <!-- ListView con plantilla anidada -->
+  <ListView [items]="filtrarResultados()">
+    <ng-template let-item="item">
+      <FlexboxLayout flexDirection="row" justifyContent="space-between" alignItems="center" class="list-item">
+        <Label [text]="item.nombre" class="nombre"></Label>
+        <Label [text]="'$' + item.precio" class="precio"></Label>
+      </FlexboxLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>
+<TextField [(ngModel)]="terminoBusqueda" hint="Buscar producto..." (textChange)="filtrarResultados()"></TextField>

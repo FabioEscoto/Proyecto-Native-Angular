@@ -1,0 +1,6 @@
+<h3>Lectura en curso</h3>
+<ul>
+  <li *ngFor="let libro of leyendo$ | async">
+    {{ libro.title }}
+  </li>
+</ul>

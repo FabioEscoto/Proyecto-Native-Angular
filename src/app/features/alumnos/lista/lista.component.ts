@@ -1,16 +1,24 @@
-import { Component, OnInit } from '@angular/core';
-import { AlumnosService } from '../../../services/alumnos.service';
+import { Component, ViewChild, ElementRef } from "@angular/core";
 
 @Component({
-  selector: 'ns-lista',
-  templateUrl: './lista.component.html',
+  selector: "ns-listado",
+  templateUrl: "./listado.component.tns.html"
 })
-export class ListaComponent implements OnInit {
-  alumnos = [];
+export class ListadoComponent {
+  @ViewChild("icono", { static: true }) icono: ElementRef;
 
-  constructor(private alumnosService: AlumnosService) {}
-
-  ngOnInit(): void {
-    this.alumnos = this.alumnosService.getAlumnos();
+  animarIcono() {
+    const lbl = this.icono.nativeElement;
+    lbl.animate({
+      rotate: 360,
+      duration: 500
+    }).then(() => {
+      // Volvemos a la posición original
+      lbl.rotate = 0;
+    });
+    
   }
 }
+
+
+

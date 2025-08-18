@@ -1,17 +1,18 @@
-<ActionBar title="Lista de Alumnos" class="action-bar" />
-<StackLayout>
-  <Label text="Listado de alumnos" class="h2" />
-  <ListView [items]="alumnos" class="list-group">
-    <ng-template let-alumno="item">
-      <StackLayout class="list-group-item">
-        <Label [text]="'Nombre: ' + alumno.nombre"></Label>
-        <Label [text]="'Edad: ' + alumno.edad"></Label>
-        <Button
-  text="Ver detalle"
-  [nsRouterLink]="['/alumnos/detalle', alumno.id]"
-></Button>
+<Button text="Agregar producto" (tap)="agregarItem()"></Button>
 
-      </StackLayout>
-    </ng-template>
-  </ListView>
+<ListView [items]="items">
+  <ng-template let-item="item">
+    <FlexboxLayout flexDirection="row" justifyContent="space-between" padding="10">
+      <Label [text]="item.nombre"></Label>
+      <Label [text]="'$' + item.precio"></Label>
+    </FlexboxLayout>
+  </ng-template>
+</ListView>
+<StackLayout>
+  <Label text="📦 Toca el ícono" (tap)="onTap()" class="icon"></Label>
+  <Label text="📦 Doble tap" (doubleTap)="onDoubleTap()" class="icon"></Label>
+  <Label text="📦 Presiona largo" (longPress)="onLongPress()" class="icon"></Label>
+</StackLayout>
+<StackLayout>
+  <Label text="🔄 Animar ícono" (tap)="animarIcono()" #icono class="icon"></Label>
 </StackLayout>

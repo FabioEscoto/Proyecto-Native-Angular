@@ -1,0 +1,14 @@
+.list-item {
+  padding: 10;
+  border-bottom-width: 1;
+  border-bottom-color: #ccc;
+}
+
+.nombre {
+  font-size: 18;
+}
+
+.precio {
+  font-size: 16;
+  color: green;
+}
