@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "636978740445",
+    "project_id": "nativescript-angular-acbc0",
+    "storage_bucket": "nativescript-angular-acbc0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:636978740445:android:51231fe38614ae0b55ef34",
+        "android_client_info": {
+          "package_name": "org.nativescript.ProyectoNativeAngular"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDpcild3-bYiZpoI_eYgLuJNTXDY6F3K3M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
